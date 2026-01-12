@@ -81,39 +81,31 @@ async function connectToWhatsApp() {
 
             await sock.readMessages([m.key]);
 
-            // Menu
             if (userMessage.includes('menu') || userMessage === '1') {
-                await sock.sendMessage(m.key.remoteJid, { text: MENU_TEXT }, { quoted: m });
+                await sock.sendMessage(m.key.remoteJid, { text: MENU_TEXT });
             }
-
-            // Anime Photo
             else if (userMessage.includes('anime') || userMessage === '2') {
                 const imagePath = path.join(__dirname, 'rem.jpg');
-                
                 if (fs.existsSync(imagePath)) {
                     await sock.sendMessage(m.key.remoteJid, {
                         image: fs.readFileSync(imagePath),
                         caption: '*✨ Rem Anime ✨*'
-                    }, { quoted: m });
+                    });
                 } else {
                     await sock.sendMessage(m.key.remoteJid, { 
                         text: '❌ File foto tidak ditemukan. Letakkan rem.jpg di folder utama bot.' 
-                    }, { quoted: m });
+                    });
                 }
             }
-
-            // Info
             else if (userMessage.includes('info') || userMessage === '3') {
                 await sock.sendMessage(m.key.remoteJid, {
                     text: '*ℹ️ INFO BOT*\n\nNama: Rem Bot\nVersi: 1.0\nPengembang: Fabian'
-                }, { quoted: m });
+                });
             }
-
-            // Ping
             else if (userMessage.includes('ping') || userMessage === '4') {
                 await sock.sendMessage(m.key.remoteJid, {
                     text: '🏓 Pong! Bot aktif dan responsif.'
-                }, { quoted: m });
+                });
             }
 
         } catch (err) {
